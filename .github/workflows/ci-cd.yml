@@ -5,7 +5,7 @@ name: CD-CD
 
 env:
   AZURE_RG: RG3
-  AZURE_SUBSCRIPTION: 
+  AZURE_SUBSCRIPTION: c6bc3979-b7f6-4d26-8372-5a3db8259a88
   AZURE-LOCATION: SwedenCentral
 
 on:
@@ -22,19 +22,24 @@ jobs:
   Build-Job:
     runs-on: ubuntu-latest
     env:
-      configuration: release
+      configuration: Release
     steps:
-    - name: Checkout Sources
-  uses: actions/checkout@v4
-  - name: Setup .NET
-  uses: actions/setup-dotnet@v4
-  with:
-    dotnet-version: 8.0.x
-  - name: Restore dependencies
-    run: dotnet restore
-  - name: Build
-    run: dotnet build --no-restore --configuration ${{ env.configuration }}
-  - name: Test
-    run: dotnet test --no-build --verbosity normal --configuration ${{ env.configuration }}
-  - name: Publish 
-    run: dotnet publish --configuration ${{ env.configuration }} --output ${{runner.temp }}/publish
+      - name: Checkout Sources
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore --configuration ${{ env.configuration }}
+
+      - name: Test
+        run: dotnet test --no-build --verbosity normal --configuration ${{ env.configuration }}
+
+      - name: Publish
+        run: dotnet publish --configuration ${{ env.configuration }} --output ${{ runner.temp }}/publish
